@@ -211,10 +211,7 @@ svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lying{transform-box:view-box;transform-origin:180px 600px;transform:translate(130px,-110px) rotate(-82deg)}
 .zz{position:absolute;z-index:26;font:400 8cqw 'Luckiest Guy',sans-serif;color:#fff;-webkit-text-stroke:1cqw #000;paint-order:stroke fill;animation:zz 1.6s ease-out infinite}
 @keyframes zz{0%{transform:translate(0,0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(6cqw,-12cqw) scale(1.2);opacity:0}}
-.opt .prev{position:absolute;top:30%;width:24cqw;height:24cqw;border-radius:50%;background:#fff;border:1cqw solid #000;overflow:hidden;box-shadow:0 1cqw 0 #000;z-index:2}
 .opt.a .prev{left:2cqw}.opt.b .prev{right:2cqw}
-.opt .prev svg{width:100%}
-.opt .prev em{position:absolute;bottom:0;left:0;right:0;background:var(--yel);color:#000;font:900 2.6cqw/1.4 Nunito,sans-serif;font-style:normal}
 .opt .lab.sm{font-size:7.2cqw}
 .walkout{animation:walkout 1.2s ease-in both}
 @keyframes walkout{to{transform:translateX(-300px)}}
@@ -238,7 +235,8 @@ svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
    narração gravados, coloque os caminhos aqui. Se ficar vazio,
    o episódio usa a voz sintética pt-BR do navegador.
    =========================================================== */
-const NARRACAO_ARQUIVOS = [ // narração ElevenLabs, uma por cena (0–12)
+const NARRACAO_ARQUIVOS = [ // narração ElevenLabs, uma por cena (0–13)
+'',
 '',
 '',
 '',
@@ -255,7 +253,8 @@ const NARRACAO_ARQUIVOS = [ // narração ElevenLabs, uma por cena (0–12)
 ];
 // Narração contínua do episódio (uma fala por cena)
 const NARRACAO_TEXTO = [
-  "Skincare venceu! Depois do quarto e do sorriso, o Roberto ganhou uma missão nova: cuidar da pele. O problema? Ele não fazia a menor ideia por onde começar.",
+  "Dois dias atrás, o Roberto estava perdido. Hoje, ele já tem quarto arrumado e sorriso novo. Mas a missão de hoje... quem escolheu foram vocês.",
+  "Skincare venceu! O Roberto vai começar a cuidar da pele. O problema? Ele não fazia a menor ideia por onde começar.",
   "Dia três. Oito dias até o encontro!",
   "Na internet, era limpeza, hidratação, protetor solar... e uma rotina de doze etapas com mais frasco que uma farmácia inteira. Calma, Roberto! Pra começar, só o básico.",
   "Na farmácia, ele leu rótulo, comparou frasco, conferiu a lista duas vezes... e voltou pra casa com três coisas: limpador suave, hidratante e protetor solar.",
@@ -265,7 +264,7 @@ const NARRACAO_TEXTO = [
   "De manhã, protetor. À noite, limpeza e hidratação. Todo santo dia, porque o segredo é a constância. Bom... pelo menos esse era o plano.",
   "Aí chegou mensagem da Laura. E, pela primeira vez, o Roberto não precisou inventar nada: ele tinha mesmo uma novidade pra contar.",
   "Ele já se imaginou chegando no encontro: confiante, estiloso, irreconhecível... até o espelho lembrar que o cabelo continua exatamente o mesmo.",
-  "Ainda não é uma mudança enorme, mas é de verdade: quarto em ordem, sorriso cuidado, e agora uma rotina pra pele. Três dias... e o Roberto chegou aos trinta por cento!",
+  "Resultado do primeiro dia: duas espinhas a menos. Parece pouco, mas pele não muda de um dia pro outro. O resto vem com o tempo e com constância. Três dias... e o Roberto chegou aos trinta por cento!",
   "Mas ainda tem um probleminha bem em cima da cabeça dele... e agora, quem decide são vocês.",
   "Comenta uma palavra: cabelo, ou lentes de contato? Você decide o futuro do Roberto!"
 ];
@@ -276,9 +275,10 @@ const BRACES_A='<path d="M79 124.6 Q103 133 126 119.6" stroke="#aeb7c2" stroke-w
 const BRACES_B='<path d="M87 128.6 Q102 133 117 127.4" stroke="#aeb7c2" stroke-width="1.1" fill="none"/><rect x="88.8" y="127.8" width="4.4" height="4.4" rx="1" fill="#e9eef4" stroke="#4a5260" stroke-width="1"/><rect x="97.8" y="129.10000000000002" width="4.4" height="4.4" rx="1" fill="#e9eef4" stroke="#4a5260" stroke-width="1"/><rect x="106.8" y="128.4" width="4.4" height="4.4" rx="1" fill="#e9eef4" stroke="#4a5260" stroke-width="1"/><rect x="113.8" y="125.8" width="4.4" height="4.4" rx="1" fill="#e9eef4" stroke="#4a5260" stroke-width="1"/>';
 /* ===== Episódio 3: extensões do Roberto (mesmo desenho, só detalhes) ===== */
 const NEAT_HAIR=`<path d="M56 80 Q52 34 100 30 Q150 30 148 80 Q140 56 116 54 Q124 46 108 42 Q84 44 72 58 Q62 66 56 80Z" fill="#3b2a1e" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/><path d="M84 46 Q100 40 118 46" stroke="#5a4232" stroke-width="3" fill="none"/>`;
-function PIMPLES(o){
-  if(o.skin==='care') return `<circle cx="70" cy="118" r="2.2" fill="#e8907e" opacity=".7"/><circle cx="134" cy="114" r="1.8" fill="#e8907e" opacity=".65"/><circle cx="90" cy="64" r="1.6" fill="#e8907e" opacity=".6"/><circle cx="128" cy="134" r="1.6" fill="#e8907e" opacity=".6"/><ellipse cx="72" cy="108" rx="7" ry="4" fill="#fff" opacity=".22"/><ellipse cx="132" cy="104" rx="7" ry="4" fill="#fff" opacity=".22"/>`;
-  return `<circle cx="70" cy="118" r="3" fill="#e05a50"/><circle cx="134" cy="114" r="2.6" fill="#e05a50"/><circle cx="90" cy="64" r="2.4" fill="#e05a50"/><circle cx="128" cy="134" r="2.2" fill="#e05a50"/>${o.oily?'<ellipse cx="100" cy="62" rx="12" ry="4" fill="#fff" opacity=".35"/><ellipse cx="104" cy="104" rx="4" ry="6" fill="#fff" opacity=".35"/>':''}`}
+// espinhas: 8 no começo; depois da 1ª rotina somem só 2 (o resto continua igual — tratamento leva tempo)
+const PIMP=[[70,118,3],[134,114,2.6],[90,64,2.4],[128,134,2.2],[62,98,2.4],[142,124,2.3],[112,62,2.2],[82,138,2.4]];
+function PIMPLES(o){const list=o.skin==='care'?PIMP.filter((p,i)=>i!==0&&i!==6):PIMP;
+  return list.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#e05a50"/>`).join('')+(o.oily?'<ellipse cx="100" cy="62" rx="12" ry="4" fill="#fff" opacity=".35"/><ellipse cx="104" cy="104" rx="4" ry="6" fill="#fff" opacity=".35"/>':'')}
 const B=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#bfe3f0" stroke-width="1.2"/>`;
 function FACEFX(o){let s='';
   if(o.wet) s+=[[66,112],[138,108],[96,60],[120,136],[80,132]].map(p=>`<path d="M${p[0]} ${p[1]-5} q4 6 0 8 q-4 -2 0 -8Z" fill="#7fd0ff" stroke="#2a7fb0" stroke-width="1"/>`).join('');
@@ -633,17 +633,26 @@ function phoneWeb(){phoneHide();fx.insertAdjacentHTML('beforeend',`<div class="p
 function card(icon,t,bg,chk){$('cards')?.insertAdjacentHTML('beforeend',`<div class="card ${chk?'chk':''}" style="background:${bg}"><i>${icon}</i>${t}</div>`)}
 function mega(){const steps=['Tônico','Esfoliante','Sérum 1','Sérum 2','Essência','Ampola','Máscara de argila','Máscara de pano','Óleo facial','Creme de olhos','Bruma','Mais um sérum'];
   $('phone')?.insertAdjacentHTML('beforeend',`<div class="mega" id="mega"><h4>ROTINA DE 12 ETAPAS 😵</h4><ol>${steps.concat(steps).map((s,i)=>`<li><b>${i%12+1}.</b>${s} 🧴</li>`).join('')}</ol></div>`)}
-function alarm(t){return `<g transform="translate(150,384)"><rect x="-26" y="-18" width="52" height="30" rx="7" fill="#2a2a35" stroke="${INK}" stroke-width="4"/><text x="0" y="3" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="#ff4a3a">${t}</text></g>`}
+function inBed(m,o){return `<g transform="translate(352,358) rotate(90)">${robSvg(0,0,80,m,o)}</g><path d="M214 404 Q250 392 300 400 L300 432 L214 432Z" fill="#5b8fd6" stroke="${INK}" stroke-width="4"/><path d="M220 416 H296" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>`}
+const ZZ='<div class="zz" style="left:78%;top:46%">Z</div>';
+function alarm(t){return `<g transform="translate(112,384)" class="alm"><rect x="-26" y="-18" width="52" height="30" rx="7" fill="#2a2a35" stroke="${INK}" stroke-width="4"/><text x="0" y="3" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="#ff4a3a">${t}</text></g>`}
 
 /* ================= ROTEIRO — EPISÓDIO 3 · DIA 3 ================= */
 const SCENES=[
-// 0 — Abre no quarto organizado: resultado da votação (SKINCARE)
-{ dur:9.4, music:'main', build:()=>sceneSVG(roomClean(false)+desk(true)+robG('rob',130,250,160,'neutral',{...PN,...ST,oily:1})), cues:[
+// 0 — Abertura calma: recapitulação no quarto
+{ dur:8.6, music:'main', build:()=>sceneSVG(roomClean(false)+desk(true)+robG('rob',130,250,160,'happy',{...PN,...ST},'bob')), cues:[
+  [0,()=>{camTo(1.15,0,4,true);cap('')}],
+  [.3,()=>{camTo(1,0,0)}],
+  [1.0,()=>{cap('QUARTO <em>ORGANIZADO</em> ✓');sfx('pop')}],
+  [3.2,()=>{setRob('rob','smile',{...PN,...ST});setRobCls('rob','');cap('SORRISO <em>NOVO</em> ✓');sfx('sparkle')}],
+  [5.6,()=>{setRob('rob','think',{...PN,...ST});cap('E A MISSÃO DE HOJE...');sfx('tick')}]]},
+// 1 — Resultado da votação: SKINCARE
+{ dur:9.2, music:'main', build:()=>sceneSVG(roomClean(false)+desk(true)+robG('rob',130,250,160,'neutral',{...PN,...ST,oily:1})), cues:[
   [0,()=>{camTo(1,0,0,true);fx.insertAdjacentHTML('beforeend',`<div class="result" id="res"><div class="rc a"><svg viewBox="40 20 120 140">${robInner('neutral',{teeth:'braces'})}</svg>CABELO</div><div class="rc b"><svg viewBox="40 20 120 140">${robInner('smile',{teeth:'braces'})}</svg>SKINCARE</div></div>`);sfx('tick')}],
-  [.5,()=>{$('res').classList.add('won');sfx('success');cap('<em>SKINCARE</em> VENCEU!','big')}],
-  [3.0,()=>{$('res')?.remove();setRob('rob','think',{...PN,...ST,oily:1,armR:'hairfix'});cap('MISSÃO DO DIA: <em>CUIDAR DA PELE</em>');sfx('whoosh')}],
-  [5.6,()=>{layer.innerHTML=bath();setRob('rob','think',{...ST,oily:1,armR:'hairfix'});camTo(1.5,0,8,true);flash();cap('')}],
-  [7.0,()=>{setRob('rob','shock',{...ST,oily:1});sfx('boing');cap('POR ONDE <em>COMEÇAR?!</em>','red')}]]},
+  [1.2,()=>{$('res').classList.add('won');sfx('success');cap('<em>SKINCARE</em> VENCEU!','big')}],
+  [3.6,()=>{$('res')?.remove();setRob('rob','think',{...PN,...ST,oily:1,armR:'hairfix'});cap('MISSÃO DO DIA: <em>CUIDAR DA PELE</em>');sfx('whoosh')}],
+  [5.8,()=>{layer.innerHTML=bath();setRob('rob','think',{...ST,oily:1,armR:'hairfix'});camTo(1.5,0,8,true);flash();cap('')}],
+  [7.4,()=>{setRob('rob','shock',{...ST,oily:1});sfx('boing');cap('POR ONDE <em>COMEÇAR?!</em>','red')}]]},
 // 1 — Vinheta
 { dur:2.8, music:'main', build:()=>sceneSVG(`<rect width="360" height="640" fill="#ff8ad0"/><g class="burst">${Array.from({length:12},(_,i)=>`<path d="M180 300 L${180+600*Math.cos(i*Math.PI/6)} ${300+600*Math.sin(i*Math.PI/6)} L${180+600*Math.cos(i*Math.PI/6+.26)} ${300+600*Math.sin(i*Math.PI/6+.26)}Z" fill="#ffa8dc"/>`).join('')}</g>${robG('rob',100,350,160,'happy',{...PN,...ST},'pop')}`)+`<div class="title" style="padding-bottom:40%"><span>DIA 3</span><span>8 DIAS</span><span>PRO ENCONTRO</span></div>`, cues:[[0,()=>{camTo(1,0,0,true);flash();sfx('whoosh');cap('')}],[.5,()=>sfx('sparkle')]]},
 // 2 — Pesquisa no celular
@@ -653,11 +662,11 @@ const SCENES=[
   [4.4,()=>{mega();sfx('scratch')}],
   [6.0,()=>{phoneHide();setRob('rob','shock',{...PN,...ST,holdR:'phone'});shake();sfx('boing');cap('12 ETAPAS?!','red big')}],
   [7.4,()=>{setRob('rob','sad',{...PN,...ST,holdR:'phone'});cap('CALMA... <em>NÃO PRECISA DE TUDO ISSO!</em>')}],
-  [8.8,()=>{phoneWeb();card('🫧','Limpador suave','#d6ecff',1);card('💧','Hidratante','#ffe0f1',1);card('☀️','Protetor solar','#fff4c2',1);setRob('rob','happy',{...PN,...ST,holdR:'phone'});sfx('sparkle');cap('SÓ O <em>BÁSICO</em>','green')}]]},
+  [8.8,()=>{phoneWeb();card('🫧','Limpador suave','#d6ecff',1);card('💧','Hidratante','#ffe0f1',1);card('☀️','Protetor solar','#fff4c2',1);setRob('rob','happy',{...PN,...ST,holdR:'phone'});sfx('sparkle');cap('')}]]},
 // 3 — Farmácia
 { dur:10.2, music:'main', build:()=>sceneSVG(pharmacy()+robG('rob',110,280,150,'think',{...PN,...ST,holdR:'bottle',armR:'raise'})+basket()), cues:[
-  [0,()=>{camTo(1,0,0,true);flash();sfx('whoosh');cap('LÊ O <em>RÓTULO</em>...','top')}],
-  [1.4,()=>{setRob('rob','think',{...PN,...ST,holdR:'bottle',armR:'raise',tilt:-8});sfx('pop');cap('COMPARA...','top')}],
+  [0,()=>{camTo(1,0,0,true);flash();sfx('whoosh');cap('LÊ O <em>RÓTULO</em>...')}],
+  [1.4,()=>{setRob('rob','think',{...PN,...ST,holdR:'bottle',armR:'raise',tilt:-8});sfx('pop');cap('COMPARA...')}],
   [2.6,()=>{setRob('rob','think',{...PN,...ST,holdR:'phone',armR:'raise'});phoneWeb();$('phone').classList.add('list');$('phone').querySelector('.ph-search').textContent='📝 minha lista';card('🫧','Limpador suave','#d6ecff');card('💧','Hidratante','#ffe0f1');card('☀️','Protetor solar','#fff4c2');cap('')}],
   [4.4,()=>{phoneHide();camTo(1.3,6,-2);setRob('rob','neutral',{...PN,...ST});add('bsk',product('limp',-14,4,.5));sfx('pop');cap('LIMPADOR...')}],
   [5.6,()=>{add('bsk',product('hid',0,4,.5));sfx('pop');cap('HIDRATANTE...')}],
@@ -681,9 +690,9 @@ const SCENES=[
   [4.4,()=>{setRob('rob','shock',SC);sfx('boing');cap('TESTANDO <em>CARETAS</em>...')}],[5.1,()=>{setRob('rob','think',{...SC,tilt:-10});sfx('pop')}],
   [5.7,()=>{setRob('rob','tight',SC);sfx('pop')}],[6.3,()=>{setRob('rob','happy',{...SC,tilt:8});sfx('boing')}],[7.0,()=>{setRob('rob','smile',SC);sfx('sparkle');cap('APROVADO!','green')}]]},
 // 6 — Manhã: protetor solar + volta pra conferir
-{ dur:11.2, music:'main', build:()=>sceneSVG(roomClean(false)+desk(true)+`<g class="lying">${robG('rob',100,250,160,'smile',{...SC})}</g>`)+'<div class="zz" style="left:62%;top:40%">Z</div>', cues:[
+{ dur:11.2, music:'main', build:()=>sceneSVG(roomClean(false)+desk(true)+inBed('smile',{...SC}))+ZZ, cues:[
   [0,()=>{camTo(1,0,0,true);flash();sfx('ding');cap('NA MANHÃ SEGUINTE...','top')}],
-  [1.0,()=>{layer.innerHTML=sceneSVG(roomClean(false)+desk(true)+robG('rob',130,250,160,'shock',{...PN,...SC}));sfx('boing')}],
+  [1.0,()=>{layer.innerHTML=sceneSVG(roomClean(false)+desk(true)+robG('rob',150,250,160,'shock',{...PN,...SC}));sfx('boing');cap('ACORDOU!')}],
   [1.8,()=>{layer.innerHTML=bath();setRob('rob','neutral',SC);camTo(1.2,0,4,true);cap('');fx.insertAdjacentHTML('beforeend',`<div class="bottlecu" id="bcu"><svg viewBox="-40 -80 80 90">${product('sol',0,0,1.3)}</svg></div>`);sfx('pop')}],
   [3.6,()=>{$('bcu')?.remove();setRob('rob','tight',{...SC,cream:1,armR:'apply',armL:'apply'});sfx('scratch');cap('<em>PROTETOR SOLAR</em>')}],
   [5.2,()=>{layer.innerHTML=sceneSVG(roomClean(false)+desk(true)+`<g id="walker">${robG('rob',200,250,160,'happy',{...PN,...SC,backpack:1},'walk')}</g>`);camTo(1,0,0,true);sfx('whoosh');cap('MOCHILA... PORTA...')}],
@@ -696,7 +705,7 @@ const SCENES=[
   [1.6,()=>{camTo(1.2,0,4,true);setRob('rob','tight',{...SC,foam:1,armR:'apply'});sfx('scratch');cap('À NOITE: <em>LIMPEZA</em>','top')}],
   [3.0,()=>{setRob('rob','smile',{...SC,cream:1,armR:'apply'});sfx('pop');cap('E <em>HIDRATAÇÃO</em>','top')}],
   [4.4,()=>{layer.innerHTML=sceneSVG(roomClean(true)+desk(true));camTo(1,0,0,true);sfx('sparkle');cap('TODO <em>SANTO DIA</em>','green')}],
-  [7.0,()=>{layer.innerHTML=sceneSVG(roomClean(true)+desk(true)+alarm('23:47')+`<g class="lying">${robG('rob',100,250,160,'smile',SC)}</g>`);camTo(1,0,0,true);cap('');fx.insertAdjacentHTML('beforeend','<div class="zz" style="left:62%;top:40%">Z</div>')}],
+  [7.0,()=>{layer.innerHTML=sceneSVG(roomClean(true)+desk(true)+alarm('23:47')+inBed('smile',SC));camTo(1,0,0,true);cap('');fx.insertAdjacentHTML('beforeend',ZZ)}],
   [8.2,()=>{fx.querySelector('.zz')?.remove();layer.innerHTML=sceneSVG(roomClean(true)+desk(true)+alarm('23:47')+robG('rob',150,250,160,'shock',{...PN,...SC}));shake();sfx('boing');cap('A ROTINA DA NOITE!','red')}],
   [9.4,()=>{layer.innerHTML=sceneSVG(roomClean(true)+desk(true)+alarm('23:48')+`<g class="walkout">${robG('rob',150,250,160,'shock',{...PN,...SC},'walk')}</g>`);sfx('whoosh');cap('')}]]},
 // 8 — Mensagem da Laura
@@ -711,19 +720,19 @@ const SCENES=[
 // 9 — Imaginação do encontro → volta ao espelho
 { dur:9.2, music:'night', build:()=>sceneSVG(street()+`<g>${robG('rob',105,300,150,'happy',{...PN,...SC},'walk')}</g>`)+`<div class="dream"></div><div class="dreamtag">✨ NO DIA DO ENCONTRO ✨</div>`, cues:[
   [0,()=>{camTo(1,0,0,true);sfx('sparkle');cap('')}],
-  [1.6,()=>{cap('CONFIANTE...','top');sparkEyes()}],[2.8,()=>{cap('ESTILOSO...','top');sfx('sparkle')}],[4.0,()=>{cap('IRRECONHECÍVEL...','top');sfx('sparkle')}],
+  [1.6,()=>{cap('CONFIANTE...');sparkEyes()}],[2.8,()=>{cap('ESTILOSO...');sfx('sparkle')}],[4.0,()=>{cap('IRRECONHECÍVEL...');sfx('sparkle')}],
   [5.2,()=>{fx.innerHTML='<div class="scratch"></div>';layer.innerHTML=bath();setRob('rob','shock',{...SC,hair:'worse'});camTo(1.4,0,4,true);sfx('scratch');shake();cap('O CABELO...','red')}],
   [7.2,()=>{setRob('rob','think',{...SC,hair:'worse',tilt:-8});sfx('pop');cap('E OS ÓCULOS...')}]]},
-// 10 — Espelho + GLOW UP 30%
-{ dur:11.8, music:'main', build:()=>bath(`<rect width="360" height="640" fill="#fff3c4" opacity=".18"/>`), cues:[
+// 10 — Espelho: 2 espinhas a menos (o resto leva tempo) + GLOW UP 30%
+{ dur:14, music:'main', build:()=>bath(`<rect width="360" height="640" fill="#fff3c4" opacity=".18"/>`), cues:[
   [0,()=>{camTo(1.3,0,6,true);flash();setRob('rob','neutral',SC);cap('')}],
-  [1.0,()=>{setRob('rob','smile',SC);sfx('sparkle')}],
-  [2.4,()=>{layer.innerHTML=sceneSVG(roomClean(false)+desk(true));camTo(1,0,0,true);flash();sfx('whoosh');cap('QUARTO <em>EM ORDEM</em>')}],
-  [3.8,()=>{layer.innerHTML=bath();setRob('rob','smile',SC);camTo(1.3,0,6,true);cap('SORRISO <em>CUIDADO</em>')}],
-  [5.0,()=>{camTo(1.5,-9,-24,true,1);cap('ROTINA <em>PRA PELE</em>');sfx('pop')}],
-  [6.4,()=>{camTo(1.3,0,6,true);setRob('rob','happy',SC);cap('');glowTo(30,2.4);sfx('glow')}],
-  [8.9,()=>{sfx('success');flash();fx.insertAdjacentHTML('beforeend','<div class="gbig">GLOW UP<b>30%</b></div>');shake()}],
-  [10.9,()=>{$('fx').querySelector('.gbig')?.remove();setRob('rob','smile',SC)}]]},
+  [1.4,()=>{camTo(1.6,0,9);sfx('sparkle');cap('<em>-2</em> ESPINHAS','green')}],
+  [3.6,()=>{setRob('rob','think',SC);camTo(1.3,0,6);sfx('pop');cap('O RESTO <em>LEVA TEMPO</em>')}],
+  [5.8,()=>{layer.innerHTML=sceneSVG(roomClean(false)+desk(true));camTo(1,0,0,true);flash();sfx('whoosh');cap('<em>CONSTÂNCIA</em>, TODO DIA')}],
+  [7.6,()=>{layer.innerHTML=bath(`<rect width="360" height="640" fill="#fff3c4" opacity=".18"/>`);setRob('rob','smile',SC);camTo(1.3,0,6,true);cap('')}],
+  [8.6,()=>{setRob('rob','happy',SC);glowTo(30,2.4);sfx('glow')}],
+  [11.1,()=>{sfx('success');flash();fx.insertAdjacentHTML('beforeend','<div class="gbig">GLOW UP<b>30%</b></div>');shake()}],
+  [13.2,()=>{$('fx').querySelector('.gbig')?.remove();setRob('rob','smile',SC)}]]},
 // 11 — O cabelo (e os óculos)
 { dur:6.4, music:'main', build:()=>bath(), cues:[
   [0,()=>{camTo(1.6,0,0,true,1);setRob('rob','neutral',SC);cap('')}],
@@ -732,8 +741,8 @@ const SCENES=[
   [3.6,()=>{camTo(1.3,0,4,false,1);setRob('rob','think',{...SC,hair:'worse',tilt:-10});sfx('pop');cap('PRÓXIMA <em>MISSÃO?</em>','green')}]]},
 // 12 — Votação: CABELO ou LENTES DE CONTATO
 { dur:6.2, music:'vote', build:()=>voteScreen(
-   `<button class="opt a" data-v="CABELO" aria-label="Votar em Cabelo: um corte novo e um visual muito mais arrumado"><svg viewBox="25 0 150 205">${robInner('smile',{...SC,hair:'worse'})}<text x="140" y="196" font-size="24">✂️</text></svg><span class="prev"><svg viewBox="40 20 120 140">${robInner('smile',{...SC,hair:'neat'})}</svg><em>PRÉVIA?</em></span><span class="lab">CABELO</span><span class="desc">Um corte novo e um visual muito mais arrumado.</span></button>`,
-   `<button class="opt b" data-v="LENTES" aria-label="Votar em Lentes de contato: testar um visual sem os óculos"><svg viewBox="25 0 150 205">${robInner('smile',SC)}<text x="30" y="196" font-size="24">👁️</text></svg><span class="prev"><svg viewBox="40 20 120 140">${robInner('smile',{...SC,noGlasses:1})}</svg><em>PRÉVIA?</em></span><span class="lab sm">LENTES<br>DE CONTATO</span><span class="desc">Testar um visual sem os óculos!</span></button>`,
+   `<button class="opt a" data-v="CABELO" aria-label="Votar em Cabelo: um corte novo e um visual muito mais arrumado"><svg viewBox="25 0 150 205">${robInner('smile',{...SC,hair:'worse'})}</svg><span class="lab">CABELO</span><span class="desc">Um corte novo e um visual muito mais arrumado.</span></button>`,
+   `<button class="opt b" data-v="LENTES" aria-label="Votar em Lentes de contato: testar um visual sem os óculos"><svg viewBox="25 0 150 205">${robInner('smile',SC)}</svg><span class="lab sm">LENTES<br>DE CONTATO</span><span class="desc">Testar um visual sem os óculos!</span></button>`,
    'QUAL SERÁ A PRÓXIMA TRANSFORMAÇÃO?','COMENTE: CABELO OU LENTES?'),
   cues:[[0,()=>{camTo(1,0,0,true);flash();sfx('whoosh');cap('')}],[.4,()=>sfx('sparkle')]]}];
 const starts=[];let acc=0;SCENES.forEach(s=>{starts.push(acc);acc+=s.dur});const TOTAL=acc;
