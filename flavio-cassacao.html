@@ -568,7 +568,7 @@ S({dur:15,mus:.45,shots:[{a:0,b:15,set:'rep',pos:[[-3,5,13],[-6,4.5,9],[0,5.5,10
 /* 4 — recurso */
 S({dur:8,mus:.45,shots:[{a:0,b:8,set:'rep',pos:[[2,5,8],[5,4.2,1.5],[3.5,3.8,-1.5]],look:[[1,2.2,-1],[6,2,-6],[8,2,-9]],e:eio}],
  sfx:[[.9,'paper'],[3.6,'swoosh'],[4.0,'ding'],[4.8,'pop'],[5.4,'tick'],[6.4,'tick']],
- upd(t){const u=U('rep');[u.f,u.name,u.p1,u.p2,u.p3,u.l1,u.l2,u.l3].forEach(o=>pop(o,1));u.folders.forEach((f,i)=>{f.visible=true;f.position.y=i*.1;});
+ upd(t){const u=U('rep');[u.f,u.p1,u.p2,u.p3].forEach(o=>pop(o,1));[u.name,u.l1,u.l2,u.l3].forEach(o=>pop(o,1-seg(t,0,.6)));u.folders.forEach((f,i)=>{f.visible=true;f.position.y=i*.1;});
   const p=eio(seg(t,.9,4.0));u.rec.visible=t>.7&&p<1;const a=V(.9,2.2,.8),b=V(9.9,1.2,-8.7);const pos=a.clone().lerp(b,p);pos.y+=Math.sin(p*Math.PI)*2.2;u.rec.position.copy(pos);u.rec.rotation.set(-.9+p*.6,p*4,Math.sin(p*7)*.2);u.rec.scale.setScalar(.9*(1-sm(seg(p,.85,1))*.9)+.0001);
   u.door.material.opacity=Math.max(0,1-Math.abs(t-4.1)/.5)*.9;u.hg.visible=true;pop(u.hg,seg(t,4.6,5.2),.9);u.hg.rotation.z=Math.PI*eio(seg((t-5)%2,0,.6))*0;u.hg.rotation.y=t*.4;
   const s=seg(t,5,8);u.hg.userData.top.scale.setScalar(1-s*.7+.001);u.hg.userData.bot.scale.setScalar(.3+s*.7);pop(u.l4,seg(t,4.9,5.6));u.l4.lookAt(cam.position);}});
@@ -676,9 +676,18 @@ function update(t){t=cl(t,0,TOTAL-.001);const i=sceneAt(t),s=SC[i],lt=t-s.t0;let
  $('#prog').style.width=(t/TOTAL*100)+'%';const bi=$('#barI');if(bi)bi.style.width=(t/TOTAL*100)+'%';
 }
 function vis(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
-function layoutHUD(){cam.updateMatrixWorld();const D=8,vh=2*D*Math.tan(cam.fov*DEG/2),vw=vh*cam.aspect;let y=vh/2-vh*.075;const q=new THREE.Quaternion();
- for(const P of HUD){if(!vis(P)||P.scale.x<.02)continue;const fit=Math.min(1,vw*.86/P.userData.pw,vh*.13/P.userData.ph);const hh=P.userData.ph*fit*Math.min(1,P.scale.x);
-  const wp=cam.localToWorld(V(0,y-hh/2,-D));P.parent.updateMatrixWorld();P.position.copy(P.parent.worldToLocal(wp));P.parent.getWorldQuaternion(q);P.quaternion.copy(q.invert().multiply(cam.quaternion));P.userData.inner.scale.setScalar(fit);y-=hh+vh*.018;}}
+function layoutHUD(){cam.updateMatrixWorld();cam.updateProjectionMatrix();const th=Math.tan(cam.fov*DEG/2);const L=[];
+ for(const P of HUD){if(!vis(P)||P.scale.x<.02)continue;if(!P.userData.anchor)P.userData.anchor=P.position.clone();P.position.copy(P.userData.anchor);P.updateMatrixWorld();P.userData.inner.scale.setScalar(1);P.userData.inner.position.set(0,0,0);
+  const wp=P.getWorldPosition(V(0,0,0));const cp=wp.clone().applyMatrix4(cam.matrixWorldInverse);let d=-cp.z;if(d<1.5)d=1.5;
+  const visH=2*d*th,visW=visH*cam.aspect;const fit=Math.min(1,visW*.84/P.userData.pw,visH*.16/P.userData.ph);
+  const hw=P.userData.pw*fit/visW,hh=P.userData.ph*fit*Math.min(1,P.scale.x)/visH; // frações da tela (metade*2)
+  let x=cp.x/(visW/2),y=cp.y/(visH/2);if(cp.z>-1.5){x=0;y=.6;}L.push({P,d,fit,x,y,hw,hh});}
+ L.sort((a,b)=>b.y-a.y);
+ L.forEach(o=>{const mx=1-o.hw-.04,my=1-o.hh-.13;o.x=cl(o.x,-mx,mx);o.y=cl(o.y,-(1-o.hh-.04),my);});
+ for(let i=1;i<L.length;i++)for(let j=0;j<i;j++){const A=L[j],B=L[i];if(Math.abs(A.x-B.x)<A.hw+B.hw&&Math.abs(A.y-B.y)<A.hh+B.hh+.02){B.y=A.y-(A.hh+B.hh+.03);}}
+ const q=new THREE.Quaternion();
+ L.forEach(o=>{const {P,d}=o;const visH=2*d*th,visW=visH*cam.aspect;const lp=V(o.x*visW/2,o.y*visH/2,-d);const wp=cam.localToWorld(lp);P.parent.updateMatrixWorld();P.position.copy(P.parent.worldToLocal(wp));
+  P.parent.getWorldQuaternion(q);P.quaternion.copy(q.invert().multiply(cam.quaternion));P.userData.inner.scale.setScalar(o.fit);});}
 function draw(t){update(t);R.render(scene,cam);}
 
 /* ============================ ÁUDIO (música + efeitos, sintetizados) ============================ */
